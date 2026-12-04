@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frozen Octopus Export Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trade desk's working model — precise, calm, numbers first.
+   IDEA: an export dossier — six numbered folders from code to container.
+   PICTURE: the live summary strip and the scorecard bars that re-rank as you move weights.
+   COLOUR+TYPE: deep sea teal field, white paper, coral accent for the decision; Outfit + Inter.
+   LAYOUT: summary band on top, then six steps, inputs left / result right, stacking under 760px. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f8,#0b1a1f);--card:light-dark(#fff,#11262d);--ink:light-dark(#10232a,#e6eef0);--mut:light-dark(#5a6d73,#94a9ae);--line:light-dark(#dbe4e6,#23404a);--sea:#0f4c5c;--sea2:light-dark(#e3eff1,#16343d);--cor:#ff6b4a;--good:light-dark(#1d7a55,#5fd19e);--bad:light-dark(#c2392b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:18px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}
+.muted{color:var(--mut);font-size:14px}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600;color:var(--mut)}
+input[type=number]{width:100%;font:inherit;font-size:16px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--cor);height:32px}
+label{display:block;font-size:14px;font-weight:500;margin:10px 0 4px}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sea);color:#fff}
+.top h1{font-size:clamp(30px,4.4vw,48px)}
+.top .sub{color:#cfe3e7;max-width:70ch;margin:10px 0 22px}
+.sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);border-radius:12px;overflow:hidden}
+.sum div{background:#0c3f4d;padding:14px}
+.sum b{display:block;font:600 clamp(20px,2.3vw,28px)/1.1 Outfit,sans-serif;white-space:nowrap}
+.sum span{font-size:13px;color:#b8d3d9}
+.sum .hl{background:var(--cor)}.sum .hl span{color:#fff}
+.stick{position:sticky;top:0;z-index:5}
+@media(max-width:900px){.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.stick{position:static}}
+@media(max-width:480px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="top band">
+ <div class="wrap">
+  <p class="muted" style="color:#9fc4cc;margin:0 0 6px">Trade Analytics · Export business model · Utkarsh Singh · Marine</p>
+  <h1>Frozen octopus (HS 030752): an India-to-Spain export plan you can stress-test</h1>
+  <p class="sub">Change the scorecard weights, the weekly volume, season, price and costs. The market choice, the year-1 money and the worst case recalculate as you type.</p>
+ </div>
+</header>
+<div class="stick top" style="padding:0 max(5vw,16px) 16px">
+ <div class="wrap sum" id="sum"></div>
+</div>
+
+<style>.step{border-top:1px solid var(--line)}.tag{display:inline-block;background:var(--sea2);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;margin-bottom:8px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}.kpis .card b{display:block;font:600 26px/1.1 Outfit,sans-serif}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<section class="band"><div class="wrap">
+ <span class="tag">Step 1 · Product and code</span>
+ <h2>What we export: cleaned, IQF-frozen baby and small octopus</h2>
+ <div class="grid2" style="margin-top:14px">
+  <div class="card">
+   <table><tbody>
+    <tr><th>HS 6-digit</th><td>030752 — Molluscs; octopus (Octopus spp.), frozen (HS 2017 onward; was within 030759 before)</td></tr>
+    <tr><th>India ITC-HS</th><td>0307 52 00</td></tr>
+    <tr><th>EU CN</th><td>0307 52 00</td></tr>
+    <tr><th>Species</th><td>Small and baby octopus (Amphioctopus / Octopus membranaceus, Cistopus) from the trawl fishery of Kerala, Karnataka, Gujarat and Tamil Nadu</td></tr>
+    <tr><th>Format</th><td>Whole cleaned, IQF, 10 × 1 kg pouches, graded 10/20 to 60/up pieces per kg</td></tr>
+   </tbody></table>
+  </div>
+  <div class="card">
+   <h3>Why this format</h3>
+   <p class="muted">India does not sell the large common octopus (O. vulgaris) that Morocco and Mauritania land. It sells a cheaper, smaller animal used in Italian and Spanish tapas, salads and frozen mixes. The plan prices against that segment, not the Spanish average.</p>
+   <p class="muted">Season: west-coast trawl ban 1 June–31 July and east-coast ban 15 April–14 June, so a Kerala plant has about 36–40 working weeks a year.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band step"><div class="wrap">
+ <span class="tag">Step 2 · Does India have an edge?</span>
+ <h2>A small, low-price position: RCA 1.28, India 9th of 170 exporters</h2>
+ <div class="kpis" id="edgeK"></div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="card">
+   <h3>RCA inputs (Trade Map 2025, editable)</h3>
+   <label for="e_in">India HS 030752 exports, US$ M</label><input id="e_in" type="number" step="0.1" value="61.0">
+   <label for="e_iq">India HS 030752 exports, tonnes</label><input id="e_iq" type="number" value="15727">
+   <label for="e_it">India total merchandise exports, US$ bn</label><input id="e_it" type="number" value="446.6">
+   <label for="e_w">World HS 030752 exports, US$ M</label><input id="e_w" type="number" value="2708">
+   <label for="e_wt">World merchandise exports, US$ bn</label><input id="e_wt" type="number" value="25470">
+   <label for="e_wuv">World average unit value, US$/kg</label><input id="e_wuv" type="number" step="0.01" value="10.03">
+   <p class="muted">RCA = (India product ÷ India total) ÷ (World product ÷ World total). World unit value = world exports ÷ world tonnes (Trade Map 2025: $2.71 bn ÷ 270 kt).</p>
+  </div>
+  <div class="card">
+   <h3>Top 3 rivals by export similarity</h3>
+   <p class="muted">Finger–Kreinin export similarity index: overlap of India’s and the rival’s destination mix, 0–100 (Trade Map 2025, all partners).</p>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Rival</th><th class="num">Similarity</th><th>Note</th><th class="num">Unit value</th></tr></thead>
+    <tbody>
+     <tr><td>Indonesia</td><td class="num">56</td><td>Same small species; same buyers (China, Vietnam, Italy, US)</td><td class="num">$5.53/kg</td></tr>
+     <tr><td>Spain</td><td class="num">38</td><td>Processor and re-exporter to Italy, US, Portugal</td><td class="num">$12.45/kg</td></tr>
+     <tr><td>Mexico</td><td class="num">35</td><td>Ships to US and Italy</td><td class="num">$10.32/kg</td></tr>
+     <tr><td class="muted">Next: Morocco</td><td class="num muted">32</td><td class="muted">World No. 1; Spain’s main supplier</td><td class="num muted">$13.63/kg</td></tr>
+    </tbody></table></div>
+   <p class="muted">India sells at about $3.6/kg, the bottom of the band. The edge is cost, not quality premium. India’s exports: $61.0 M in 2025, +18% on 2024 but −3% a year over 2021–25.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>.wrow{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:10px;align-items:center}
+.bar{height:26px;background:var(--sea2);border-radius:6px;overflow:hidden;position:relative}.bar i{display:block;height:100%;background:var(--sea);transition:width .35s}
+.bar.win i{background:var(--cor)}.brow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--sea2);font-size:13px;font-weight:600;margin:2px}.pill.w{background:var(--cor);color:#fff}</style>
+<section class="band step"><div class="wrap">
+ <span class="tag">Step 3 · Where first?</span>
+ <h2 id="mktTitle">Market choice</h2>
+ <div class="card" style="margin-top:14px">
+  <h3>Shortlist of 5 importing markets (Trade Map 2025, editable)</h3>
+  <div class="scroll"><table id="mtab"></table></div>
+  <p class="muted">Source: ITC Trade Map, 2025. Growth = annual growth in import value 2021–25. India share = India’s share in the market’s imports (Trade Map). India sold nothing to Korea in 2025.</p>
+ </div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="card">
+   <h3>Weights</h3>
+   <p class="muted">Each criterion is rescaled 0–100 across the five markets (min–max); higher is better for all four. Weights are normalised to 100%.</p>
+   <div id="wts"></div>
+  </div>
+  <div class="card">
+   <h3>Weighted scorecard</h3>
+   <div id="score"></div>
+   <h3 style="margin-top:18px">Robustness check</h3>
+   <div id="robust"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band step"><div class="wrap">
+ <span class="tag">Step 4 · How much in year 1?</span>
+ <h2 id="volTitle">Volume</h2>
+ <div class="grid2" style="margin-top:14px">
+  <div class="card">
+   <h3>Bottom-up</h3>
+   <label for="v_w">Tonnes shipped per week</label><input id="v_w" type="number" step="0.5" value="8">
+   <label for="v_n">Weeks of supply (season)</label><input id="v_n" type="number" value="36">
+   <label for="v_p">Price, US$/kg CFR Spain</label><input id="v_p" type="number" step="0.05" value="4.80">
+   <label for="v_fx">Exchange rate, ₹ per US$</label><input id="v_fx" type="number" step="0.5" value="88">
+   <p class="muted">8 t/week ≈ one 40-ft reefer (24 t) every three weeks. Price: India’s 2025 average to Spain was $4.59/kg (Trade Map: 893 t, $4.10 M); with ~$0.25 freight, $4.80 CFR is conservative.</p>
+   <h3 style="margin-top:16px">Top-down</h3>
+   <label for="v_sh">Realistic share of chosen market’s import volume, %</label><input id="v_sh" type="number" step="0.05" value="0.5">
+  </div>
+  <div class="card"><div id="volOut"></div></div>
+ </div>
+</div></section>
+
+<section class="band step"><div class="wrap">
+ <span class="tag">Step 5 · Money and risk</span>
+ <h2 id="monTitle">Money</h2>
+ <div class="grid2" style="margin-top:14px">
+  <div class="card">
+   <h3>Variable cost per kg (US$, finished product)</h3>
+   <div id="costIn"></div>
+   <label for="c_fix">Fixed costs, year 1 (US$)</label><input id="c_fix" type="number" step="1000" value="200000">
+   <p class="muted">Fixed: plant overhead share $70k, staff $55k, audits and HACCP/BRC $15k, lab testing $10k, Seafood Expo Global Barcelona and samples $30k, insurance, admin, finance $20k.</p>
+   <h3 style="margin-top:16px">Stress scenarios</h3>
+   <div class="scroll"><table id="stIn"></table></div>
+  </div>
+  <div class="card"><div id="monOut"></div></div>
+ </div>
+</div></section>
+
+<section class="band step"><div class="wrap">
+ <span class="tag">Step 6 · Can we get in, and the plan</span>
+ <h2 id="accTitle">Access</h2>
+ <div id="acc" style="margin-top:14px"></div>
+</div></section>
+
+<footer class="band step"><div class="wrap muted">
+ <details><summary><b>Sources and caveats</b></summary>
+ <p>Trade values, volumes, growth, shares and unit values: ITC Trade Map, 2025 data (product HS 030752; India total exports and world total for RCA from Trade Map “all products”). Export similarity: Finger–Kreinin index computed from Trade Map 2025 exports by partner. Tariffs, NTMs and trade remedies: ITC Market Access Map, 2026 tariff year. US additional duties: USTR (not in MacMap). EU–India FTA concluded Jan 2026, entry into force expected 2027.</p></details>
+ <p>Prepared for the Trade Analytics individual assignment, December 2026.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=(x,d=0)=>Number(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const usd=x=>(x<0?'−$':'$')+(Math.abs(x)>=1e6?f(Math.abs(x)/1e6,2)+' M':f(Math.abs(x)/1e3,0)+'k');
+const M=[
+ {n:'Spain',v:928.4,t:70003,g:4,s:0.44,eu:1},
+ {n:'South Korea',v:373.0,t:55854,g:-2,s:0},
+ {n:'Italy',v:479.3,t:46253,g:1,s:2.49,eu:1},
+ {n:'Japan',v:271.8,t:26746,g:-3,s:0.79},
+ {n:'United States',v:195.6,t:21538,g:5,s:3.86}];
+const C=[{k:'v',l:'Import value'},{k:'g',l:'Growth'},{k:'uv',l:'Unit value'},{k:'s',l:'India share'}];
+let W={v:30,g:25,uv:20,s:25};
+const SETS=[{n:'Base',w:{v:30,g:25,uv:20,s:25}},{n:'Foothold-led',w:{v:15,g:15,uv:20,s:50}},{n:'Price-led',w:{v:20,g:20,uv:40,s:20}},{n:'Size-only',w:{v:60,g:20,uv:10,s:10}}];
+const COST=[{k:'rm',l:'Raw octopus (₹170/kg raw, 75% yield)',v:2.55},{k:'pr',l:'Cleaning, IQF freezing, packing',v:0.45},{k:'cs',l:'Cold storage and inland reefer',v:0.12},{k:'fr',l:'Ocean freight Kochi–Valencia',v:0.25},{k:'dc',l:'Certificates, tests, insurance',v:0.07},{k:'ag',l:'Importer-agent commission',v:0.15}];
+const ST=[{n:'Price falls 12% (size of the 2022–24 Spanish import price drop)',p:-12,q:0,c:0},{n:'Poor catch: volume −30%, raw octopus +10% (unit cost +7%)',p:0,q:-30,c:7},{n:'Combined: price −10%, volume −20%, cost +5%',p:-10,q:-20,c:5}];
+const ACC={
+ eu:{mfn:'8%',rows:[['India','2.8% (EU GSP)','0% when the EU–India FTA enters into force, expected 2027'],['Indonesia','2.8% (EU GSP)','Most similar rival (index 56)'],['Morocco','0% (EU–Morocco agreement)','Spain’s No. 1 supplier'],['Mauritania','0% (LDC scheme)','Spain’s No. 2 supplier'],['Vietnam','0% (EU–Vietnam FTA)',''],['China','8% (MFN)','']],
+  ntm:'MacMap 2026 lists 32 import measures for India → Spain on 0307 52 00: 19 SPS (A), 10 TBT (B), 3 licensing / prohibition (E).',
+  top:[['SPS (19)','Approved-establishment and country listing (A120 ×2), residue and contaminant limits such as cadmium (A210 ×3), hygiene and microbiological criteria, certification (A830 ×2), border inspection and testing at the Spanish border control post with CHED-P.'],['TBT (10)','Labelling (B310 ×7): commercial and scientific name, FAO catch area 51/57, gear, production method; packaging and conformity certification.'],['Licensing (3)','Non-automatic licensing and public-health licensing (E100, E125) — in practice the IUU catch certificate validated by MPEDA — plus a prohibition for non-economic reasons (E320) covering non-listed vessels and plants.']],
+  rem:'None. MacMap: Spain applies no trade remedy on this product.',
+  log:'Kochi plant → Cochin (Vallarpadam) port, 40-ft reefer at −20 °C → transhipment at Colombo → Valencia, or Vigo (Spain’s octopus hub). About 24–30 days via Suez; add 10–14 days if routed round the Cape. Freight ≈ $0.25/kg.'},
+ 'South Korea':{mfn:'20%',rows:[['India','20% on octopus line 0307 52 1000 (no CEPA cut); 10% on webfoot octopus 3000',''],['Vietnam','0% (Korea–Vietnam / ASEAN FTA)',''],['Indonesia','0% (Korea–Indonesia CEPA / ASEAN)',''],['China','20%; 8% on webfoot octopus','']],ntm:'MacMap has no NTM data for Korea on this product.',top:[['SPS','Registration of foreign plant with MFDS; inspection on arrival.'],['TBT','Korean-language labelling.'],['Licensing','Catch documentation for IUU.']],rem:'None listed.',log:'Cochin → Busan, ~18–22 days.'},
+ Japan:{mfn:'7%',rows:[['India','0% (India–Japan CEPA)',''],['Indonesia','0% (Japan–Indonesia EPA)',''],['Vietnam','0% (CPTPP / Japan–Vietnam EPA)','']],ntm:'MacMap has no NTM data for Japan on this product.',top:[['SPS','Food Sanitation Act inspection'],['TBT','Japanese labelling'],['Licensing','Japan catch documentation scheme where listed']],rem:'None listed.',log:'Cochin → Tokyo/Yokohama, ~20–25 days.'},
+ 'United States':{mfn:'0%',rows:[['India','0% MFN + 10% Section 301 (since 24 Jul 2026); further 25% proposed','Outside MacMap'],['Indonesia','0% MFN + additional duty',''],['Vietnam','0% MFN + additional duty','']],ntm:'MacMap has no NTM data for the US on this product.',top:[['SPS','FDA seafood HACCP, prior notice'],['TBT','Country-of-origin labelling'],['Licensing','FDA facility registration']],rem:'No AD/CVD on octopus (shrimp only).',log:'Cochin → New York / Los Angeles, ~30–35 days.'}};
+const RISK=[['Moroccan and Mauritanian catches recover and pull prices down','Sell graded value-added packs; agree quarterly price bands with the importer'],['Poor Indian catch season','Buy from two landing centres (Kerala + Gujarat); keep 4 weeks of frozen stock'],['Shipment held at EU border (cold chain or paperwork)','Temperature loggers in every reefer; catch certificate checked by the buyer before sailing'],['Red Sea closure adds 2 weeks','Price freight on CFR quarterly; keep Cape routing in the contract'],['Rupee volatility','Forward-cover 50% of contracted dollar receipts']];
+
+function wInputs(){ $('wts').innerHTML=C.map(c=>`<div class="wrow"><label for="w_${c.k}" style="margin:0">${c.l}</label><input id="w_${c.k}" type="range" min="0" max="60" value="${W[c.k]}"><b class="num" id="wv_${c.k}"></b></div>`).join('');
+ C.forEach(c=>$('w_'+c.k).addEventListener('input',e=>{W[c.k]=+e.target.value;calc()}))}
+function mTable(){ $('mtab').innerHTML=`<thead><tr><th>Market</th><th class="num">Imports $M</th><th class="num">Tonnes</th><th class="num">Growth %/yr</th><th class="num">Unit value $/kg</th><th class="num">India share %</th></tr></thead><tbody>`+
+ M.map((m,i)=>`<tr><td>${m.n}</td>${['v','t','g'].map(k=>`<td><input type="number" step="0.1" data-i="${i}" data-k="${k}" value="${m[k]}" aria-label="${m.n} ${k}"></td>`).join('')}<td class="num" id="uv${i}"></td><td><input type="number" step="0.05" data-i="${i}" data-k="s" value="${m.s}" aria-label="${m.n} India share"></td></tr>`).join('')+'</tbody>';
+ $('mtab').querySelectorAll('input').forEach(el=>el.addEventListener('input',e=>{M[+e.target.dataset.i][e.target.dataset.k]=+e.target.value||0;calc()}))}
+function cInputs(){ $('costIn').innerHTML=COST.map(c=>`<label for="c_${c.k}">${c.l}</label><input id="c_${c.k}" type="number" step="0.01" value="${c.v}">`).join('');
+ COST.forEach(c=>$('c_'+c.k).addEventListener('input',e=>{c.v=+e.target.value||0;calc()}))}
+function sInputs(){ $('stIn').innerHTML='<thead><tr><th>Scenario</th><th class="num">Price %</th><th class="num">Volume %</th><th class="num">Cost %</th></tr></thead><tbody>'+ST.map((s,i)=>`<tr><td>${s.n}</td>${['p','q','c'].map(k=>`<td><input type="number" data-i="${i}" data-k="${k}" value="${s[k]}" aria-label="${s.n} ${k}"></td>`).join('')}</tr>`).join('')+'</tbody>';
+ $('stIn').querySelectorAll('input').forEach(el=>el.addEventListener('input',e=>{ST[+e.target.dataset.i][e.target.dataset.k]=+e.target.value||0;calc()}))}
+
+function scoreWith(w){
+ const tot=Object.values(w).reduce((a,b)=>a+b,0)||1;
+ const val=(m,k)=>k==='uv'?m.v*1e6/(m.t*1000):m[k];
+ const rng={};C.forEach(c=>{const xs=M.map(m=>val(m,c.k));rng[c.k]=[Math.min(...xs),Math.max(...xs)]});
+ return M.map(m=>{let s=0;C.forEach(c=>{const [lo,hi]=rng[c.k];const n=hi>lo?(val(m,c.k)-lo)/(hi-lo)*100:50;s+=n*w[c.k]/tot});return {n:m.n,s,m}}).sort((a,b)=>b.s-a.s)}
+
+function calc(){
+ // Edge
+ const ex=+$('e_in').value,eq=+$('e_iq').value,it=+$('e_it').value,wx=+$('e_w').value,wt=+$('e_wt').value,wuv=+$('e_wuv').value;
+ const rca=(ex/(it*1000))/(wx/(wt*1000)), iuv=ex*1e6/(eq*1000);
+ $('edgeK').innerHTML=[[`$${f(ex,1)} M`,'India exports, 2025'],[`${f(ex/wx*100,2)}%`,'World share, rank 9th of 170'],[f(rca,2),'RCA (>1 = advantage)'],[`$${f(iuv,2)} vs $${f(wuv,2)}`,`India vs world unit value per kg (${f(iuv/wuv*100,0)}%)`]].map(k=>`<div class="card"><b>${k[0]}</b><span class="muted">${k[1]}</span></div>`).join('');
+ // Market
+ M.forEach((m,i)=>$('uv'+i).textContent=f(m.v*1e6/(m.t*1000),2));
+ const tot=Object.values(W).reduce((a,b)=>a+b,0)||1;C.forEach(c=>$('wv_'+c.k).textContent=f(W[c.k]/tot*100,0)+'%');
+ const sc=scoreWith(W),win=sc[0];
+ $('score').innerHTML=sc.map((r,i)=>`<div class="brow"><span>${r.n}</span><div class="bar ${i?'':'win'}"><i style="width:${Math.max(2,r.s)}%"></i></div><b class="num">${f(r.s,0)}</b></div>`).join('');
+ const rb=SETS.map(s=>({n:s.n,w:s.w,win:scoreWith(s.w)[0].n}));
+ const agree=rb.filter(r=>r.win===win.n).length;
+ $('robust').innerHTML=rb.map(r=>`<div style="margin:6px 0"><span class="muted">${r.n} (${C.map(c=>r.w[c.k]).join('/')}):</span> <span class="pill ${r.win===win.n?'w':''}">${r.win}</span></div>`).join('')+`<p class="muted">${win.n} wins under ${agree} of ${rb.length} weight sets.</p>`;
+ $('mktTitle').textContent=`${win.n} first: it scores ${f(win.s,0)}/100, ahead of ${sc[1].n} (${f(sc[1].s,0)})`;
+ // Volume
+ const wk=+$('v_w').value,n=+$('v_n').value,p=+$('v_p').value,fx=+$('v_fx').value,sh=+$('v_sh').value;
+ const vol=wk*n, td=win.m.t*sh/100, rev=vol*1000*p;
+ $('volTitle').textContent=`${f(vol,0)} tonnes in year 1, ${f(vol/td*100,0)}% of the top-down check`;
+ $('volOut').innerHTML=`<table><tbody>
+ <tr><th>Bottom-up volume</th><td class="num">${f(wk,1)} t × ${f(n,0)} wk = <b>${f(vol,0)} t</b></td></tr>
+ <tr><th>Containers (24 t)</th><td class="num">${f(vol/24,1)}</td></tr>
+ <tr><th>Revenue</th><td class="num"><b>${usd(rev)}</b> (₹${f(rev*fx/1e7,2)} crore)</td></tr>
+ <tr><th>Top-down: ${win.n} imports</th><td class="num">${f(win.m.t,0)} t × ${f(sh,2)}% = <b>${f(td,0)} t</b></td></tr>
+ <tr><th>Gap</th><td class="num">${vol>td?'+':''}${f((vol/td-1)*100,0)}%</td></tr>
+ <tr><th>Plan vs India’s 2025 Spain shipments (893 t)</th><td class="num">${f(vol/893*100,0)}%</td></tr></tbody></table>
+ <p class="muted">${Math.abs(vol/td-1)<=0.25?'The two methods agree within 25%: the volume is plausible.':vol>td?'Bottom-up is well above what a newcomer can expect to take: cut weekly volume or raise the share only with a signed buyer.':'Bottom-up is well below the market room: capacity, not demand, is the limit.'}</p>`;
+ // Money
+ const vc=COST.reduce((a,c)=>a+c.v,0), cm=p-vc, fix=+$('c_fix').value;
+ const prof=q=>q;
+ const base=vol*1000*cm-fix, be=cm>0?fix/(cm*1000):Infinity;
+ const sres=ST.map(s=>{const pp=p*(1+s.p/100),qq=vol*(1+s.q/100),cc=vc*(1+s.c/100);return {n:s.n,pr:qq*1000*(pp-cc)-fix,be:(pp-cc)>0?fix/((pp-cc)*1000):Infinity}});
+ const worst=Math.min(...sres.map(s=>s.pr));
+ $('monTitle').textContent=`${usd(base)} profit at ${f(vol,0)} t; break-even at ${isFinite(be)?f(be,0)+' t':'never'}`;
+ $('monOut').innerHTML=`<table><tbody>
+ <tr><th>Price</th><td class="num">$${f(p,2)}/kg</td></tr><tr><th>Variable cost</th><td class="num">$${f(vc,2)}/kg</td></tr>
+ <tr><th>Contribution</th><td class="num">$${f(cm,2)}/kg (${f(cm/p*100,0)}%)</td></tr>
+ <tr><th>Fixed costs</th><td class="num">${usd(fix)}</td></tr>
+ <tr><th>Profit, base</th><td class="num"><b style="color:${base<0?'var(--bad)':'var(--good)'}">${usd(base)}</b></td></tr>
+ <tr><th>Break-even</th><td class="num">${isFinite(be)?f(be,0)+' t ≈ '+f(be/wk,0)+' weeks':'not reached'}</td></tr>
+ <tr><th>Margin of safety</th><td class="num">${isFinite(be)?f((1-be/vol)*100,0)+'%':'—'}</td></tr></tbody></table>
+ <h3 style="margin-top:16px">Stress test</h3>
+ <table><thead><tr><th>Scenario</th><th class="num">Profit</th><th class="num">Break-even</th></tr></thead><tbody>${sres.map(s=>`<tr><td>${s.n}</td><td class="num" style="color:${s.pr<0?'var(--bad)':'var(--good)'}">${usd(s.pr)}</td><td class="num">${isFinite(s.be)?f(s.be,0)+' t':'—'}</td></tr>`).join('')}</tbody></table>
+ <p class="muted">${worst<0?`Worst case loses ${usd(-worst)}: price is the risk that hurts most, so contract a floor price before scaling.`:'Every scenario stays profitable.'}</p>`;
+ // Access
+ const a=win.m.eu?ACC.eu:ACC[win.n];
+ $('accTitle').textContent=`Getting into ${win.n}: tariffs, rules and route`;
+ $('acc').innerHTML=`<div class="grid2"><div class="card"><h3>Tariffs on HS 030752 · MFN ${a.mfn}</h3><div class="scroll"><table class="stack"><thead><tr><th>Exporter</th><th>Applied rate</th><th>Note</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+ <h3 style="margin-top:14px">Trade remedies</h3><p class="muted">${a.rem}</p><h3>Logistics route</h3><p class="muted">${a.log}</p></div>
+ <div class="card"><h3>Non-tariff measures</h3><p class="muted">${a.ntm}</p>${a.top.map(t=>`<p><b>${t[0]}.</b> ${t[1]}</p>`).join('')}</div></div>
+ <div class="card" style="margin-top:16px"><h3>Risks and the alternative plan</h3><div class="scroll"><table class="stack"><thead><tr><th>Risk</th><th>Response</th></tr></thead><tbody>${RISK.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
+ <p><b>Plan B:</b> ${win.n==='Spain'?'Italy: the US ranks second on the scorecard but now carries a 10% duty with 25% more proposed, so the fallback is Italy — second-largest importer ($479 M), same EU plant approval and documents, and India already holds a 2.5% share. Floor channel: Vietnam and China processors at $2.7–3.1/kg.':'Spain or Italy under the same EU approvals; floor channel: Vietnam and China processors at $2.7–3.1/kg.'}</p></div>`;
+ // Summary
+ $('sum').innerHTML=[[win.n,'Chosen market',1],[f(vol,0)+' t','Year-1 volume'],[usd(rev),'Revenue'],[usd(base),'Profit'],[isFinite(be)?f(be,0)+' t':'—','Break-even'],[usd(worst),'Worst-case profit']].map(s=>`<div class="${s[2]?'hl':''}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+}
+wInputs();mTable();cInputs();sInputs();
+['e_in','e_iq','e_it','e_w','e_wt','e_wuv','v_w','v_n','v_p','v_fx','v_sh','c_fix'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+}
+</script>
+</body>
+</html>
